@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowPass</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="matrix"></div>
+
+    <div class="container">
+        <h1>ShadowPass</h1>
+        <p class="subtitle">Gerador de senhas estilo cyberpunk</p>
+
+        <div class="card">
+            <input type="text" id="site" placeholder="Nome do site">
+            <input type="number" id="semente" placeholder="Semente (até 3 dígitos)">
+
+            <button onclick="gerarSenha()">GERAR SENHA</button>
+
+            <div class="resultado">
+                <span id="senha">Sua senha aparecerá aqui</span>
+                <button id="copiar" onclick="copiarSenha()">Copiar</button>
+            </div>
+        </div>
+    </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,8 +1,14 @@
+from flask import Flask, render_template, request, jsonify
 import string
-import random
+import secrets
+
+app = Flask(__name__)
 
 def gerar_senha(site, semente):
-    semente = int(semente) % 1000
+    try:
+        semente = int(semente) % 1000
+    except:
+        semente = 0
 
     letras = string.ascii_letters
     simbolos = "!@#$%^&*()-_=+[]{};:,.<>?/|\\"
@@ -45,9 +51,19 @@ def gerar_senha(site, semente):
 
     return senha_final
 
-# Execução
-site = input("Digite o nome do site: ")
-semente = input("Digite um número (até 3 dígitos): ")
+@app.route("/")
+def home():
+    return render_template("index.html")
 
-senha_gerada = gerar_senha(site, semente)
-print(f"Senha gerada: {senha_gerada}")
+@app.route("/gerar", methods=["POST"])
+def gerar():
+    data = request.get_json()
+    site = data.get("site", "")
+    semente = data.get("semente", "")
+
+    senha = gerar_senha(site, semente)
+
+    return jsonify({"senha": senha})
+
+if __name__ == "__main__":
+    app.run(debug=True)

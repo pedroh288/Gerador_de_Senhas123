@@ -21,6 +21,13 @@ O algoritmo:
 4. Garante pelo menos uma letra maiúscula e uma minúscula
 5. Limita a senha entre **8 e 12 caracteres**, e anexa a semente no final
 
+## 🖥️ Como usar?
+
+1. Abaixar os arquivos do repositório;
+2. Com o terminal aberto dentro da pasta, execute:
+	python senhas.py
+3. Abra no seu navegador: http://127.0.0.1:5000
+
 ## ⚠️ Notas do desenvolvedor
 
 O código poderá sofrer alterações futuramente!
